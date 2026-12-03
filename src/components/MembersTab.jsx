@@ -15,7 +15,7 @@ import {
 	Portal,
 	Pagination,
 	ButtonGroup,
-	createToaster,
+	Dialog,
 } from "@chakra-ui/react";
 import { members } from "./data/members";
 import { useState } from "react";
@@ -44,6 +44,7 @@ export default function MembersTab() {
 	const start = (page - 1) * PAGE_SIZE;
 	const end = start + PAGE_SIZE;
 	const [memberList, setMemberList] = useState(members);
+	const [memberToRemove, setMemberToRemove] = useState(null);
 
 	const filteredMembers = memberList.filter(
 		(member) =>
@@ -73,7 +74,16 @@ export default function MembersTab() {
 		toaster.create({
 			type: "error",
 			title: `${member.name} removed`,
+			action: {
+				label: "Undo",
+				onClick: () => setMemberList((current) => [...current, member]),
+			},
 		});
+	}
+
+	function handleConfirmRemove() {
+		handleRemove(memberToRemove);
+		setMemberToRemove(null);
 	}
 
 	return (
@@ -138,7 +148,7 @@ export default function MembersTab() {
 														value="remove"
 														color="fg.error"
 														_hover={{ bg: "bg.error" }}
-														onClick={() => handleRemove(member)}>
+														onClick={() => setMemberToRemove(member)}>
 														Remove
 													</Menu.Item>
 												</Menu.Content>
@@ -201,6 +211,31 @@ export default function MembersTab() {
 					</ButtonGroup>
 				</Pagination.Root>
 			)}
+			<Dialog.Root
+				open={memberToRemove !== null}
+				onOpenChange={() => setMemberToRemove(null)}>
+				<Portal>
+					<Dialog.Backdrop />
+					<Dialog.Positioner>
+						<Dialog.Content>
+							<Dialog.Header>
+								<Dialog.Title>{`Remove ${memberToRemove?.name}`}</Dialog.Title>
+							</Dialog.Header>
+							<Dialog.Body>They'll lose access to the team.</Dialog.Body>
+							<Dialog.Footer>
+								<Button
+									onClick={() => setMemberToRemove(null)}
+									variant="outline">
+									Cancel
+								</Button>
+								<Button onClick={handleConfirmRemove} colorPalette="red">
+									Remove
+								</Button>
+							</Dialog.Footer>
+						</Dialog.Content>
+					</Dialog.Positioner>
+				</Portal>
+			</Dialog.Root>
 		</Stack>
 	);
 }
