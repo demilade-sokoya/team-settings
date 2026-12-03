@@ -34,6 +34,12 @@ const ROLE_COLORS = {
 	Member: "gray",
 };
 
+const ROLE_ORDER = {
+	Owner: 1,
+	Admin: 2,
+	Member: 3,
+};
+
 const TABLE_HEADERS = ["Name", "Role", ""];
 const PAGE_SIZE = 3;
 
@@ -52,7 +58,11 @@ export default function MembersTab() {
 			member.email.toLowerCase().includes(query),
 	);
 
-	const paginatedMembers = filteredMembers.slice(start, end);
+	const sortedMembers = [...filteredMembers].sort(
+		(a, b) => ROLE_ORDER[a.role] - ROLE_ORDER[b.role],
+	);
+
+	const paginatedMembers = sortedMembers.slice(start, end);
 
 	const handleSearchChange = (e) => {
 		setSearch(e.target.value);
