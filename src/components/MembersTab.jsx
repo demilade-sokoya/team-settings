@@ -40,6 +40,11 @@ const ROLE_ORDER = {
 	Member: 3,
 };
 
+const ROLE_OPTIONS = [
+	{ label: "Admin", value: "Admin" },
+	{ label: "Member", value: "Member" },
+];
+
 const TABLE_HEADERS = ["Name", "Role", ""];
 const PAGE_SIZE = 3;
 
@@ -89,6 +94,19 @@ export default function MembersTab() {
 				onClick: () => setMemberList((current) => [...current, member]),
 			},
 		});
+	}
+
+	function handleRoleChange(member, newRole) {
+		setMemberList((current) =>
+			current.map((item) =>
+				item.id === member.id ? { ...item, role: newRole } : item,
+			),
+		);
+		toaster.
+			create({
+				type: "success",
+				title: `${member.name} is now ${newRole === "Admin" ? "an" : "a"} ${newRole}`,
+			});
 	}
 
 	function handleConfirmRemove() {
@@ -154,9 +172,29 @@ export default function MembersTab() {
 											<Portal>
 												<Menu.Positioner>
 													<Menu.Content>
-														<Menu.Item value="change-role">
-															Change role
-														</Menu.Item>
+														<Menu.Root>
+															<Menu.TriggerItem>
+																Change role <HiChevronRight />
+															</Menu.TriggerItem>
+															<Portal>
+																<Menu.Positioner>
+																	<Menu.Content>
+																		<Menu.RadioItemGroup
+																			value={member.role}
+																			onValueChange={(details) =>
+																				handleRoleChange(member, details.value)
+																			}>
+																			{ROLE_OPTIONS.map((option) => (
+																				<Menu.RadioItem key={option.value} value={option.value}>
+																					{option.label}
+																					<Menu.ItemIndicator />
+																				</Menu.RadioItem>
+																			))}
+																		</Menu.RadioItemGroup>
+																	</Menu.Content>
+																</Menu.Positioner>
+															</Portal>
+														</Menu.Root>
 														<Menu.Item
 															value="remove"
 															color="fg.error"
