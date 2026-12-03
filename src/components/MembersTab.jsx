@@ -142,29 +142,33 @@ export default function MembersTab() {
 									</Badge>
 								</Table.Cell>
 								<Table.Cell>
-									<Menu.Root>
-										<Menu.Trigger asChild>
-											<IconButton
-												variant="ghost"
-												aria-label={`Options for ${member.name}`}>
-												<HiOutlineDotsHorizontal />
-											</IconButton>
-										</Menu.Trigger>
-										<Portal>
-											<Menu.Positioner>
-												<Menu.Content>
-													<Menu.Item value="change-role">Change role</Menu.Item>
-													<Menu.Item
-														value="remove"
-														color="fg.error"
-														_hover={{ bg: "bg.error" }}
-														onClick={() => setMemberToRemove(member)}>
-														Remove
-													</Menu.Item>
-												</Menu.Content>
-											</Menu.Positioner>
-										</Portal>
-									</Menu.Root>
+									{member.role !== "Owner" && (
+										<Menu.Root>
+											<Menu.Trigger asChild>
+												<IconButton
+													variant="ghost"
+													aria-label={`Options for ${member.name}`}>
+													<HiOutlineDotsHorizontal />
+												</IconButton>
+											</Menu.Trigger>
+											<Portal>
+												<Menu.Positioner>
+													<Menu.Content>
+														<Menu.Item value="change-role">
+															Change role
+														</Menu.Item>
+														<Menu.Item
+															value="remove"
+															color="fg.error"
+															_hover={{ bg: "bg.error" }}
+															onClick={() => setMemberToRemove(member)}>
+															Remove
+														</Menu.Item>
+													</Menu.Content>
+												</Menu.Positioner>
+											</Portal>
+										</Menu.Root>
+									)}
 								</Table.Cell>
 							</Table.Row>
 						))
