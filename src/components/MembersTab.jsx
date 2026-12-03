@@ -15,6 +15,7 @@ import {
 	Portal,
 	Pagination,
 	ButtonGroup,
+	createToaster,
 } from "@chakra-ui/react";
 import { members } from "./data/members";
 import { useState } from "react";
@@ -25,6 +26,7 @@ import {
 	HiOutlineDotsHorizontal,
 	HiOutlinePlus,
 } from "react-icons/hi";
+import { toaster } from "./ui/toaster";
 
 const ROLE_COLORS = {
 	Owner: "green",
@@ -56,8 +58,12 @@ export default function MembersTab() {
 		setPage(1);
 	};
 
-	function handleRemove(id) {
-		setMemberList(memberList.filter((member) => member.id !== id));
+	function handleRemove(member) {
+		setMemberList(memberList.filter((item) => item.id !== member.id));
+		toaster.create({
+			type: "error",
+			title: `${member.name} removed`,
+		});
 	}
 
 	return (
@@ -122,7 +128,7 @@ export default function MembersTab() {
 														value="remove"
 														color="fg.error"
 														_hover={{ bg: "bg.error" }}
-														onClick={() => handleRemove(member.id)}>
+														onClick={() => handleRemove(member)}>
 														Remove
 													</Menu.Item>
 												</Menu.Content>
