@@ -59,7 +59,17 @@ export default function MembersTab() {
 	};
 
 	function handleRemove(member) {
-		setMemberList(memberList.filter((item) => item.id !== member.id));
+		const updatedMemberList = memberList.filter(
+			(item) => item.id !== member.id,
+		);
+		setMemberList(updatedMemberList);
+		const newPageCount = Math.max(
+			1,
+			Math.ceil(updatedMemberList.length / PAGE_SIZE),
+		);
+		if (page > newPageCount) {
+			setPage(newPageCount);
+		}
 		toaster.create({
 			type: "error",
 			title: `${member.name} removed`,
